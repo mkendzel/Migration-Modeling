@@ -1,0 +1,19 @@
+# Kept on this PC only
+#   reference/: a collaborator's code, not ours to publish
+#   three raw-data files too large for GitHub (100 MB limit) or never part of the published repo
+reference/
+papers/Ecological Modelling Paper/Raw Data/Observations \[Raw\].csv
+papers/Ecological Modelling Paper/Raw Data/Observations \[formated\].csv
+papers/Ecological Modelling Paper/Covariates/habitat_cropped_lowres.rds
+
+# R and system clutter
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# New model work: kept on this PC only until it is ready to share
+monarch-abm/
