@@ -2,22 +2,9 @@
 
 Simulation models of animal migration
 
-## What's here
-
-| Folder | What it is | Status |
+| Population | Paper | Code |
 |---|---|---|
-| [`papers/Ecological Modelling Paper/`](papers/Ecological%20Modelling%20Paper/) | *Inferring the relative importance of navigation and landscape effects for migratory populations using agent-based models.* Ecological Modelling, 2024. [doi:10.1016/j.ecolmodel.2024.111008](https://doi.org/10.1016/j.ecolmodel.2024.111008). Western monarchs; true vs. vector navigation. | Frozen: code as published |
-| [`papers/Eastern-Monarch-Migration/`](https://github.com/mkendzel/Eastern-Monarch-Migration) | Eastern monarchs: multi-vector navigation, local vs. global landscape effects. Kept in its own repository and linked here. | Frozen: code as published |
+| Western monarchs | *Inferring the relative importance of navigation and landscape effects for migratory populations using agent-based models.* Ecological Modelling (2024). [doi:10.1016/j.ecolmodel.2024.111008](https://doi.org/10.1016/j.ecolmodel.2024.111008) | [`papers/western-monarchs/`](papers/western-monarchs/) |
+| Eastern monarchs | *Simple behavioural rules can explain the complex migration patterns of monarch butterflies.* Royal Society Open Science (2026). [doi:10.1098/rsos.251471](https://doi.org/10.1098/rsos.251471) | [`papers/eastern-monarchs/`](https://github.com/mkendzel/Eastern-Monarch-Migration) |
 
-## Citing
-
-Cite the paper behind the model you use. For the Ecological Modelling paper's code exactly as
-published, use [release v1.1](https://github.com/mkendzel/Migration-Modeling/releases/tag/v1.1).
-Releases v1.0 and v1.1 predate this layout: the paper folder was then at the top level, so if an
-old link to a file doesn't work, look under `papers/` or browse release v1.1.
-
-## Rules
-
-- Paper folders are frozen: they hold the code exactly as published. New work goes in its own
-  model folder, never into a paper folder.
-- Large raw data files are not in git (GitHub's 100 MB file limit).
+If you use this code, please cite the corresponding paper.
