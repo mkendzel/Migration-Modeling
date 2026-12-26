@@ -1,7 +1,6 @@
 # Migration Modeling
 
-Simulation models of animal migration: how migrants navigate, and how landscape shapes where
-they end up. This repository was formerly **Migration-ABM**; old links redirect here.
+Simulation models of animal migration
 
 ## What's here
 
@@ -9,9 +8,6 @@ they end up. This repository was formerly **Migration-ABM**; old links redirect 
 |---|---|---|
 | [`papers/Ecological Modelling Paper/`](papers/Ecological%20Modelling%20Paper/) | *Inferring the relative importance of navigation and landscape effects for migratory populations using agent-based models.* Ecological Modelling, 2024. [doi:10.1016/j.ecolmodel.2024.111008](https://doi.org/10.1016/j.ecolmodel.2024.111008). Western monarchs; true vs. vector navigation. | Frozen: code as published |
 | [`papers/Eastern-Monarch-Migration/`](https://github.com/mkendzel/Eastern-Monarch-Migration) | Eastern monarchs: multi-vector navigation, local vs. global landscape effects. Kept in its own repository and linked here. | Frozen: code as published |
-
-In development, not yet public: a population-flow model with individual agents sampled from the
-same rules, and an interactive globe for exploring it. It will be added here as its own folder.
 
 ## Citing
 
