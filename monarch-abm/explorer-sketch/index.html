@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration sketch</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:300 800;font-display:swap;src:url(lib/hanken-grotesk-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--ink:#eaf6ff;--mute:#a9c3d8;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stage head" "stage panel";height:100%}
+#stage{grid-area:stage;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 50%,#12385d 0%,var(--bg) 45%,var(--deep) 100%)}
+#globe{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#globe:active{cursor:grabbing}
+header{grid-area:head;padding:22px 20px 14px;border-left:1px solid var(--line);background:rgba(7,26,46,.55)}
+h1{font-weight:300;font-size:clamp(30px,3vw,40px);line-height:1.05;margin:0 0 8px}
+.species{display:flex;gap:4px;padding:4px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.18)}
+.species button{flex:1;border-color:transparent;background:none;border-radius:8px;min-height:40px;color:var(--mute)}
+.species button[aria-pressed=true]{background:var(--sky);color:#06233c;font-weight:600}
+.sub{margin:0;color:var(--mute);font-size:16px}
+.mark{display:block;margin-top:6px;font-size:13px;color:var(--mute);opacity:.85}
+.clock{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:20px;pointer-events:none}
+#date{font-weight:800;font-size:clamp(36px,5vw,56px);line-height:1;letter-spacing:-.01em}
+#dayline{color:var(--mute);font-size:14px;margin-top:4px}
+.transport{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:rgba(10,37,64,.78);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover,select:hover{border-color:var(--sky)}
+button.primary{background:var(--pink);border-color:var(--pink);color:#2a0612;font-weight:600;min-width:96px}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+#labels{position:absolute;inset:0;pointer-events:none}
+#labels span{position:absolute;transform:translate(-50%,-50%);font-size:13px;white-space:nowrap;color:rgba(234,246,255,.88);text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.6)}
+#labels span.fz{color:#d8f1ff;font-style:italic}
+#status{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:16px;pointer-events:none}
+aside{grid-area:panel;overflow-y:auto;border-left:1px solid var(--line);padding:4px 20px 32px;background:rgba(7,26,46,.55)}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;margin-bottom:14px}
+.stat b{display:block;font-weight:800;font-size:32px;line-height:1.05}
+.stat span{font-size:14px;color:var(--mute)}
+.stat small{display:block;font-size:13px;color:var(--mute)}
+.s-mig b{color:var(--pink)}.s-win b{color:var(--sky)}.s-breed b{color:#cfe6f5}.s-lost b{color:#8b9aa8}
+#chart{display:block;width:100%;height:84px;border-radius:8px;background:rgba(0,0,0,.18)}
+.cap{font-size:13px;color:var(--mute);margin:6px 0 0}
+#agree{font-size:13px;color:var(--mute);margin:4px 0 16px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.presets button{font-size:14px;padding:0 12px}
+h2{font-size:16px;font-weight:600;margin:20px 0 6px}
+fieldset{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:10px 0 0}
+legend{font-weight:600;font-size:16px;padding-right:8px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 10px;margin:8px 0 10px}
+.ctl output{font-weight:600;color:var(--sky);font-variant-numeric:tabular-nums}
+.ctl input{grid-column:1/-1;width:100%;height:30px;margin:2px 0;accent-color:var(--pink)}
+.ctl small{grid-column:1/-1;font-size:13px;color:var(--mute);line-height:1.4}
+.how{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.how p{margin:0 0 8px}
+code{font-size:13px;overflow-wrap:anywhere}
+@media (max-width:860px){
+  html,body{height:auto}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"head" "stage" "panel";height:auto}
+  #stage{height:66vh;min-height:420px}
+  header{border-left:0}
+  aside{border-left:0;border-top:1px solid var(--line);overflow:visible;padding-top:18px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="stage" aria-label="Globe showing the simulated migration">
+    <canvas id="globe"></canvas>
+    <div id="labels"></div>
+    <div class="clock"><div id="date">Sep 1</div><div id="dayline">Day 0 of 150</div></div>
+    <div class="transport">
+      <select id="pace" aria-label="Playback speed">
+        <option value="4">Slow</option><option value="8" selected>Normal</option><option value="16">Fast</option>
+      </select>
+      <button id="restart" type="button">Restart</button>
+      <button id="play" type="button" class="primary">Pause</button>
+    </div>
+    <div id="status">Loading…</div>
+  </section>
+
+  <header>
+    <div class="species" id="species" role="group" aria-label="Species"></div>
+    <h1 id="title">Migration sketch</h1>
+    <p class="sub"><span id="blurb"></span> Drag the globe to spin, scroll to zoom, and change the rules below.</p>
+    <span class="mark">A toy sandbox, not a full model: hypothetical populations and habitat, real coastlines.</span>
+  </header>
+
+  <aside aria-label="Results and model controls">
+    <div class="stats">
+      <div class="stat s-mig"><span>Migrating</span><b id="r-mig">0%</b><small id="n-mig"></small></div>
+      <div class="stat s-win"><span>Wintering</span><b id="r-win">0%</b><small id="n-win"></small></div>
+      <div class="stat s-breed"><span>On breeding grounds</span><b id="r-breed">100%</b><small id="n-breed"></small></div>
+      <div class="stat s-lost"><span>Lost</span><b id="r-lost">0%</b><small id="n-lost"></small></div>
+    </div>
+    <canvas id="chart" aria-label="Share of the population in each state through the season"></canvas>
+    <p class="cap">Season so far: wintering (blue), migrating (pink), still breeding (pale), lost (grey). Population of <span id="popnote"></span>.</p>
+    <p id="agree"></p>
+
+    <h2>Presets</h2>
+    <div class="presets" id="presets"></div>
+    <p class="cap">Presets restart the season. Sliders change the rules live, mid-flight.</p>
+
+    <div id="controls"></div>
+
+    <div class="how">
+      <p><b>How it works.</b> The population is a density on a 20 km equal-area grid (159,600 cells). Each step, migrants in a cell move to one of 8 neighbours with probability ∝ <i>von Mises sector mass(heading, κ) × habitat<sup>β</sup></i>, applied to everyone at once. The tint on land is habitat quality; it fades behind the freeze line.</p>
+      <p>The dots are 3,000 individuals drawn from the same probabilities; the line above checks they agree with the field. Runs are seeded, so they repeat exactly.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- everything is local: open this file straight from disk, no server or internet needed -->
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="grid.js"></script>
+<script src="earth.js"></script>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
